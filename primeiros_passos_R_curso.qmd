@@ -1,0 +1,113 @@
+---
+pagetitle: "Exame de qualificação - Bruna Marques Moreno"
+#title: "Simulação estocástica e validação experimental de métodos de seleção de genitores e predição de populações em soja tropical"
+#subtitle: "Exame de Qualificação de Doutorado"
+#author: "Bruna Marques Moreno"
+#institute: |
+  #Universidade de São Paulo - Escola Superior de Agricultura "Luiz de Queiroz" <br>
+  #Programa de Pós-Graduação em Genética e Melhoramento de Plantas <br>
+  #  Orientador: Prof. Dr. Saulo Fabricio da Silva Chaves
+#date: "29 de outubro de 2026"
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    min-scale: 0.2
+    max-scale: 2.0
+    slide-number: c/t
+    show-slide-number: all
+    logo: "imagens/Logo Lab de Ciência de Dados-03.png"
+    transition: fade
+    transition-speed: fast
+    background-transition: fade
+    progress: true
+    controls: true
+    hash: true
+    history: true
+    preview-links: auto
+    link-external-newwindow: true
+    incremental: false
+    smaller: false
+    center: false
+    code-line-numbers: false
+    code-copy: false
+    fig-align: center
+    fig-format: svg
+    fig-width: 9
+    fig-height: 5
+    html-math-method: katex     # equações embutidas no HTML (funciona sem internet)
+    embed-resources: true       # gera um único .html portátil
+    pdf-separate-fragments: false
+    #title-slide-attributes:
+     # data-background-color: "#741821"
+    # chalkboard: true          # quadro para anotar durante a apresentação
+    # menu: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+## {.capa background-color="#ffffff" data-state="capa-ativa"}
+
+```{r}
+#| label: setup
+library(knitr)
+library(kableExtra)
+
+vinho <- "#741821"
+verde <- "#75A512"
+cinza <- "#8a8a8a"
+```
+
+<div class="capa-topo">
+<img src="C:/Users/bruna/Imagens/Logos universidade/03-Esalq-Horizontal-Digital.png" class="logo-esq">
+<div class="capa-inst">
+Universidade de São Paulo<br>
+Escola Superior de Agricultura "Luiz de Queiroz"<br>
+Departamento de Genética<br>
+Programa de Pós-Graduação em Genética e Melhoramento de Plantas<br>
+Laboratório de Ciência de Dados para Melhoramento de Plantas
+</div>
+<img src="C:/Users/bruna/Imagens/Logos universidade/usp-logo-png-1.png" class="logo-dir">
+</div>
+
+<div class="capa-titulo">
+Simulação estocástica e validação experimental de métodos de seleção de genitores e predição de populações em soja tropical
+</div>
+
+<div class="capa-autor">
+<b>Bruna Marques Moreno</b><br>
+Orientador: Prof. Dr. Saulo Fabricio da Silva Chaves
+</div>
+
+<div class="capa-rodape">
+Outubro, 2026<br>
+Piracicaba/SP
+</div>
+
+## Sumário
+
+
+# Trajetória {background-color="#741821"}
+
+::: {.destaque}
+teste
+:::
+
+# Obrigada!
+
+- Agradecimentos:
+
+::: {layout-ncol=3 style="display: flex; align-items: center; justify-content: center; gap: 50px; margin-top: 30px;"}
+
+![](imagens/logo genética png.png){width="150px" style="display: block; margin: 0 auto;"}
+
+![](imagens/logo capes.png){width="200px" style="display: block; margin: 0 auto;"}
+
+![](imagens/fapesp.png){width="250px" style="display: block; margin: 0 auto;"}
+
+:::

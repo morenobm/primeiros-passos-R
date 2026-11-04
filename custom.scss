@@ -1,0 +1,417 @@
+/*-- scss:defaults --*/
+
+// ---- Paleta ----
+$vinho: #741821;
+$verde: #75A512;
+$vinho-escuro: #4f1017;
+$cinza-texto: #2d2d2d;
+$cinza-claro: #f5f3f2;
+$verde-claro: #f1f6e6;
+
+// ---- Tipografia ----
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+$font-family-monospace: "Source Code Pro", Consolas, monospace;
+$presentation-font-size-root: 32px;
+$presentation-heading-font: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+$presentation-heading-color: $vinho;
+$presentation-heading-font-weight: 700;
+$presentation-h1-font-size: 1.9em;
+$presentation-h2-font-size: 1.35em;
+$presentation-h3-font-size: 1.05em;
+$presentation-line-height: 1.35;
+
+// ---- Cores gerais ----
+$body-bg: #ffffff;
+$body-color: $cinza-texto;
+$link-color: $vinho;
+$link-color-hover: $verde;
+$selection-bg: $verde;
+$selection-color: #ffffff;
+$code-color: $vinho;
+$presentation-title-slide-text-align: left;
+
+/*-- scss:rules --*/
+
+// ---- Slides de conteúdo ----
+.reveal .slides section h2 {
+  text-align: left;
+  border-bottom: 3px solid $verde;
+  padding-bottom: 0.15em;
+  margin-bottom: 0.6em;
+}
+
+// ---- Alinhamento padrão dos parágrafos ----
+.reveal .slides section p {
+  text-align: left;
+  hyphens: auto;
+}
+
+// ---- Centralizar automaticamente todas as equações em bloco (KaTeX / MathJax) ----
+.reveal .slides section .math.display,
+.reveal .slides section div.display,
+.reveal .slides section mjx-container[display="true"] {
+  display: block !important;
+  text-align: center !important;
+  margin: 0.5em auto !important;
+}
+
+.reveal ul li::marker,
+.reveal ol li::marker {
+  color: $verde;
+  font-weight: 700;
+}
+
+.reveal strong {
+  color: $vinho;
+}
+
+.reveal a {
+  text-decoration: underline;
+  text-decoration-color: $verde;
+  text-underline-offset: 3px;
+}
+
+// ---- Texto justificado ----
+.reveal .slides section p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+// Logo no canto superior direito
+.reveal .slide-logo {
+  position: absolute;
+  top: auto;
+  right: 50px;
+  left: auto;
+  bottom: 50px;
+  height: 75px; 
+  max-height: 130px; //!important;   // ajuste o tamanho aqui
+  width: auto; //!important;
+  max-width: nome; //!important;
+}
+
+// Esconde o logo nos slides de fundo vinho (título e seções)
+.reveal.has-dark-background .slide-logo {
+  display: none;
+}
+
+.reveal.has-dark-background::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  width: 200px;     // ajuste conforme a proporção do seu logo
+  height: 60px;     // mesma altura do logo colorido
+  background: url("C:\Users\bruna\Imagens\Logo Lab\Logo Lab de Ciência de Dados-05.png") no-repeat right top;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 10;
+}
+
+// ---- Slide de título ----
+#title-slide {
+  color: #ffffff;
+
+  h1.title {
+    color: #ffffff;
+    font-size: 1.7em;
+    font-weight: 700;
+    border-left: 8px solid $verde;
+    padding-left: 0.5em;
+  }
+
+  .subtitle {
+    color: #f0d9dc;
+    font-weight: 300;
+    padding-left: 0.5em;
+    margin-left: 8px;
+  }
+
+  .author, .institute, .date {
+    color: #ffffff;
+    font-size: 0.75em;
+    margin-left: 8px;
+    padding-left: 0.5em;
+  }
+
+  .author { font-weight: 600; }
+  .institute, .date { font-weight: 300; }
+}
+
+// ---- Slides de seção (h1) ----
+.reveal section[data-background-color="#741821"] {
+  h1, h2, h3, p, li { color: #ffffff; }
+  h1 {
+    border-left: 8px solid $verde;
+    padding-left: 0.4em;
+    border-bottom: none;
+  }
+  h2 { border-bottom-color: $verde; }
+  strong { color: #ffffff; }
+  a { color: #ffffff; }
+}
+
+// ---- Rodapé, número do slide e progresso ----
+.reveal .footer {
+  color: #8a8a8a;
+  font-size: 0.4em;
+}
+
+.reveal .slide-number {
+  color: $vinho;
+  background: transparent;
+  font-size: 0.5em;
+  font-weight: 600;
+}
+
+.reveal .progress { height: 5px; background: transparent; }
+.reveal .progress span { background: $verde; }
+
+.reveal .controls { color: $vinho; }
+
+// ---- Tabelas ----
+.reveal table {
+  font-size: 0.7em;
+  border-collapse: collapse;
+  width: 100%;
+
+  thead th {
+    background: $vinho;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.45em 0.7em;
+    border-bottom: none;
+  }
+
+  tbody td {
+    padding: 0.4em 0.7em;
+    border-bottom: 1px solid #e3dede;
+  }
+
+  tbody tr:nth-child(even) { background: $cinza-claro; }
+}
+
+// ---- Caixas de destaque (use ::: {.destaque} ... :::) ----
+.reveal .destaque {
+  font-size: 1.1em;
+  background: $verde-claro;
+  border-left: 6px solid $verde;
+  padding: 0.6em 0.9em;
+  border-radius: 0 6px 6px 0;
+  margin: 0.6em 0;
+}
+
+.reveal .destaque-vinho {
+  background: #f8ecee;
+  border-left: 6px solid $vinho;
+  padding: 0.6em 0.9em;
+  border-radius: 0 6px 6px 0;
+  margin: 0.6em 0;
+}
+
+// ---- Citações ----
+.reveal blockquote {
+  border-left: 5px solid $verde;
+  background: $cinza-claro;
+  box-shadow: none;
+  width: 90%;
+  padding: 0.5em 0.9em;
+  font-style: italic;
+}
+
+// ---- Código e figuras ----
+.reveal pre { box-shadow: none; border: 1px solid #e3dede; }
+.reveal img, .reveal .figure img { border-radius: 4px; }
+.reveal figcaption, .reveal .caption { font-size: 0.6em; color: #666; }
+
+// ---- Texto auxiliar ----
+.pequeno { font-size: 0.7em; }
+.minusculo { font-size: 0.55em; }
+.centro { text-align: center; }
+.verde { color: $verde; }
+.vinho { color: $vinho; }
+
+// ---- Alinhamento sob demanda ----
+
+// Centraliza o slide inteiro (título + conteúdo)
+.reveal .slides section.centro,
+.reveal .slides section.centro h2 {
+  text-align: center;
+}
+
+// Centraliza só um bloco ou elemento dentro do slide
+.reveal .centro {
+  text-align: center;
+}
+
+// Alinhar à direita
+.reveal .direita {
+  text-align: right;
+}
+
+// Listas centralizadas como bloco (marcadores acompanham o texto)
+.reveal ul.centro,
+.reveal ol.centro,
+.reveal .centro ul,
+.reveal .centro ol {
+  list-style-position: inside;
+  padding-left: 0;
+}
+
+// Linha verde curta e centralizada sob o título
+.reveal .slides section.centro h2 {
+  border-bottom: none;
+}
+.reveal .slides section.centro h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: $verde;
+  margin: 0.3em auto 0;
+}
+
+// Bloco centralizado na vertical, com texto justificado
+.reveal .vcenter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 480px;        // o slide tem 720px; ajuste se precisar
+}
+
+.reveal .vcenter .texto {
+  text-align: justify;
+  hyphens: auto;
+}
+
+// ---- Equações centralizadas ----
+.reveal .slides section div.display, 
+.reveal .slides section span.math.display {
+  display: block;
+  text-align: center;
+  margin: 0.5em 0;
+}
+
+// ---- Capa ----
+.reveal .slides section.capa {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+.reveal .capa-topo {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reveal .capa-topo img {
+  height: 95px;
+  margin: 0;
+}
+
+.reveal .capa-inst {
+  flex: 1;
+  padding: 0 24px;
+  font-size: 21px;
+  line-height: 1.35;
+  color: #4a4a4a;
+  text-align: center;
+}
+
+// ----- Capa ------
+.reveal .capa-titulo {
+  position: absolute;
+  top: 215px; left: 0; right: 0;
+  padding: 0 30px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $vinho;
+}
+
+// barrinha verde sob o título
+.reveal .capa-titulo::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  background: $verde;
+  margin: 22px auto 0;
+}
+
+.reveal .capa-autor {
+  position: absolute;
+  right: 30px;
+  bottom: 120px;
+  width: 46%;
+  text-align: left;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.reveal .capa-rodape {
+  position: absolute;
+  left: 0; right: 0; bottom: 10px;
+  font-size: 23px;
+  line-height: 1.4;
+  color: #4a4a4a;
+  text-align: center;
+}
+
+// remove o título vazio (e sua linha verde) na capa
+.reveal .slides section.capa h2 {
+  display: none;
+}
+
+// esconde o logo do laboratório e o número do slide só na capa
+html.capa-ativa .reveal .slide-logo,
+html.capa-ativa .reveal .slide-number {
+  display: none !important;
+}
+
+// Força o alinhamento centralizado no cabeçalho e no rodapé da capa
+.reveal .capa-inst,
+.reveal .capa-inst p,
+.reveal .capa-rodape,
+.reveal .capa-rodape p {
+  text-align: center !important;
+}
+
+.reveal .capa-inst p,
+.reveal .capa-rodape p {
+  margin: 0;
+}
+
+/* Ajuste fino para a tabela de cronograma */
+.reveal table {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+.reveal table th:nth-child(1), 
+.reveal table td:nth-child(1) {
+  width: 62% !important;
+}
+
+.reveal table th:nth-child(n+2), 
+.reveal table td:nth-child(n+2) {
+  width: 4.5% !important;
+  text-align: center !important;
+  padding-left: 1px !important;
+  padding-right: 1px !important;
+}
+
+// ---- Slide de referências ----
+.reveal .refs-slide p {
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 0 0 0.75em;
+  text-align: left;
+}
